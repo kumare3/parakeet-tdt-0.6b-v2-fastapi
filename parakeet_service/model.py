@@ -2,7 +2,6 @@ from contextlib import asynccontextmanager
 import contextlib
 import gc
 import torch, asyncio
-import nemo.collections.asr as nemo_asr
 from omegaconf import open_dict
 
 from .config import MODEL_NAME, MODEL_PRECISION, DEVICE, logger
@@ -27,6 +26,7 @@ def _to_builtin(obj):
 @asynccontextmanager
 async def lifespan(app):
     """Load model once per process; free GPU on shutdown."""
+    import nemo.collections.asr as nemo_asr
     logger.info("Loading %s with optimized memory...", MODEL_NAME)
     with torch.inference_mode():
         # Determine precision

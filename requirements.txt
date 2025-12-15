@@ -9,3 +9,6 @@ pytest
 python-multipart
 ffmpeg-python
 python-dotenv
+flyte>=2.0.0b35
+pyarrow>=18.0.0
+nemo_toolkit[asr]
